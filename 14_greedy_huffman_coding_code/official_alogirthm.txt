@@ -1,0 +1,33 @@
+Huffman Algorithm
+=================
+HUFFMAN(c)
+1 n|c|
+2 QC
+3 for i 1 to n-1
+    do Z ALLOCATE_NODE()
+    X   left[Z]EXTRACT_MIN(Q)
+    Y   right[Z]EXTRACT_MIN(Q)
+    f[Z]f[X] + f[Y]
+    INSERT(Q,Z)
+  return EXTRACT_MIN(Q)
+----------------------------
+function calcHuffmanLens(w,n)
+    // intialize a priority queue, create and add all leaf nodes
+    set Q <--- []
+    for each symbols ∈ < 0 ...... n -1 > do
+        set node <--- new(leaf)
+        set node.symb <--- set
+        set node.wght <--- W[s]
+        Insert(Q, node)
+    // iterativelt perform greedy node_merging steps
+    while |Q|  > 1 do 
+    set node0 <--- ExtractMin(Q)
+    set node1 <--- ExtractMin(Q)
+    set node2 <--- New(internal)
+    set node.left <-- node0
+    set node.right <-- node1
+    set node.wght <-- node0.wght + node1.wght
+    Insert(Q,node)
+    // Extract final internal node, encapsulating complete hierarchy of mergings
+    set node <-- Extract Min(Q)
+    return node as the root of the constructed Huffman tree
